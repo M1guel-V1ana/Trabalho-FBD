@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Novo critério</h2>
+        <p>Cadastre um critério para utilização nas fiscalizações.</p>
+    </div>
+</div>
+
+<div class="table-card">
+    <form method="POST">
+
+        <div class="form-group">
+            <label for="categoria">Categoria de serviço *</label>
+            <select id="categoria" name="categoria" required>
+                <option value="">Selecione uma categoria</option>
+                <option value="Meio ambiente">Meio ambiente</option>
+                <option value="Saúde">Saúde</option>
+                <option value="Infraestrutura">Infraestrutura</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="descricao">Descrição do critério *</label>
+            <textarea
+                id="descricao"
+                name="descricao"
+                placeholder="Descreva o critério de fiscalização..."
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="base_normativa">Base normativa</label>
+            <input
+                type="text"
+                id="base_normativa"
+                name="base_normativa"
+                placeholder="Ex.: Lei nº 12.305/2010"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="peso">Peso *</label>
+            <select id="peso" name="peso" required>
+                <option value="">Selecione o peso</option>
+                <option value="1">1 - Muito baixo</option>
+                <option value="2">2 - Baixo</option>
+                <option value="3">3 - Médio</option>
+                <option value="4">4 - Alto</option>
+                <option value="5">5 - Muito alto</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="situacao">Situação *</label>
+            <select id="situacao" name="situacao" required>
+                <option value="Ativo">Ativo</option>
+                <option value="Inativo">Inativo</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('criterios.listar') }}" class="secondary-button">
+                Cancelar
+            </a>
+
+            <button type="submit" class="primary-button">
+                Salvar critério
+            </button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

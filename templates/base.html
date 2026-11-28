@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiscalizaCidadão</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✓</div>
+            <div>
+                <h2>FiscalizaCidadão</h2>
+                <span>PAINEL</span>
+            </div>
+        </div>
+
+        <nav>
+            <small>OPERAÇÃO</small>
+            <a href="#">▦ Dashboard</a>
+            <a href="#">♧ Denúncias</a>
+            <a href="#">▣ Vistorias</a>
+            <a href="#">ⓘ Não Conformidades</a>
+            <a href="#">♧ Notificações</a>
+            <a href="#">☷ Planos de Ação</a>
+            <a href="#">⚒ Sanções</a>
+
+            <small>CADASTROS</small>
+            <a href="#">♙ Cidadãos</a>
+            <a href="#">▤ Órgãos</a>
+            <a href="#">☷ Categorias</a>
+            <a href="#">▤ Unidades</a>
+            <a href="#">♧ Fiscais</a>
+            <a href="{{ url_for('criterios.listar') }}" class="active">♧ Critérios</a>
+            <a href="#">◷ Prazos</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <strong>Central de ajuda</strong>
+            <span>Acesse guias e suporte</span>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <small>FISCALIZAÇÃO / CADASTROS</small>
+                <h1>Critérios</h1>
+            </div>
+
+            <div class="user">
+                <div class="avatar">RM</div>
+                <div>
+                    <strong>Rafael Martins</strong>
+                    <small>Gestor</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+
+</body>
+</html>

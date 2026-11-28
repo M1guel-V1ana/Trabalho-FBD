@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h2>Cadastro de critérios</h2>
+        <p>Gerencie os critérios utilizados nas fiscalizações.</p>
+    </div>
+
+    <a href="{{ url_for('criterios.novo') }}" class="primary-button">
+        ＋ Novo critério
+    </a>
+</div>
+
+<div class="notice">
+    <strong>ⓘ Regra de integridade</strong>
+    <p>Critérios já utilizados em vistorias não podem ser excluídos, apenas inativados.</p>
+</div>
+
+<div class="toolbar">
+    <input type="search" placeholder="⌕ Buscar critérios...">
+
+    <select>
+        <option value="">Todas as categorias</option>
+        <option>Meio ambiente</option>
+        <option>Saúde</option>
+        <option>Infraestrutura</option>
+    </select>
+
+    <select>
+        <option value="">Todas as situações</option>
+        <option>Ativo</option>
+        <option>Inativo</option>
+    </select>
+</div>
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>CATEGORIA</th>
+                <th>DESCRIÇÃO DO CRITÉRIO</th>
+                <th>BASE NORMATIVA</th>
+                <th>PESO</th>
+                <th>SITUAÇÃO</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Meio ambiente</td>
+                <td>
+                    <strong>Descarte adequado de resíduos</strong>
+                    <small>Verificar o descarte em local apropriado.</small>
+                </td>
+                <td>Lei nº 12.305/2010</td>
+                <td><span class="weight">5</span></td>
+                <td><span class="status active">Ativo</span></td>
+                <td>•••</td>
+            </tr>
+
+            <tr>
+                <td>Saúde</td>
+                <td>
+                    <strong>Condições de higiene</strong>
+                    <small>Verificar as condições sanitárias do estabelecimento.</small>
+                </td>
+                <td>RDC nº 216/2004</td>
+                <td><span class="weight">4</span></td>
+                <td><span class="status active">Ativo</span></td>
+                <td>•••</td>
+            </tr>
+
+            <tr>
+                <td>Infraestrutura</td>
+                <td>
+                    <strong>Acessibilidade do espaço</strong>
+                    <small>Verificar as condições de acessibilidade.</small>
+                </td>
+                <td>Lei nº 13.146/2015</td>
+                <td><span class="weight">3</span></td>
+                <td><span class="status inactive">Inativo</span></td>
+                <td>•••</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="table-footer">
+        <span>Mostrando 1–3 de 3 critérios</span>
+    </div>
+</div>
+
+{% endblock %}

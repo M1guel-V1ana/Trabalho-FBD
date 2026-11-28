@@ -1,0 +1,79 @@
+
+/* FORMULÁRIO DE CRITÉRIOS */
+
+.form-card {
+    background: white;
+    border: 1px solid #e3eaf5;
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 900px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: #102b50;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #dce5f2;
+    border-radius: 9px;
+    padding: 13px;
+    color: #536b8b;
+    background: white;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #307cf5;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #e8edf5;
+    padding-top: 22px;
+    margin-top: 10px;
+}
+
+.secondary-button {
+    display: inline-block;
+    text-decoration: none;
+    background: white;
+    color: #536b8b;
+    border: 1px solid #dce5f2;
+    padding: 13px 20px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-button {
+    display: inline-block;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
