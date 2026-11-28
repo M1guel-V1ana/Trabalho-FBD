@@ -12,6 +12,14 @@
 </div>
 
 <div class="table-card">
+
+    {% if erro %}
+    <div class="notice">
+        <strong>Atenção!</strong>
+        <p>{{ erro }}</p>
+    </div>
+    {% endif %}
+
     <form
         action="{{ url_for('criterios.atualizar', id=criterio.id) if criterio else url_for('criterios.salvar') }}"
         method="POST"

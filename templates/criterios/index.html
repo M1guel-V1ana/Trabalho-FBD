@@ -18,23 +18,58 @@
     <p>Critérios já utilizados em vistorias não podem ser excluídos, apenas inativados.</p>
 </div>
 
-<div class="toolbar">
-    <input type="search" placeholder="⌕ Buscar critérios...">
+<!-- BUSCA E FILTROS -->
+<form method="GET" action="{{ url_for('criterios.listar') }}" class="toolbar">
 
-    <select>
+    <input
+        type="search"
+        name="busca"
+        placeholder="⌕ Buscar critérios..."
+        value="{{ busca }}"
+    >
+
+    <select name="categoria">
         <option value="">Todas as categorias</option>
-        <option>Meio ambiente</option>
-        <option>Saúde</option>
-        <option>Infraestrutura</option>
+
+        <option value="Meio ambiente"
+            {% if categoria_selecionada == "Meio ambiente" %}selected{% endif %}>
+            Meio ambiente
+        </option>
+
+        <option value="Saúde"
+            {% if categoria_selecionada == "Saúde" %}selected{% endif %}>
+            Saúde
+        </option>
+
+        <option value="Infraestrutura"
+            {% if categoria_selecionada == "Infraestrutura" %}selected{% endif %}>
+            Infraestrutura
+        </option>
     </select>
 
-    <select>
+    <select name="situacao">
         <option value="">Todas as situações</option>
-        <option>Ativo</option>
-        <option>Inativo</option>
-    </select>
-</div>
 
+        <option value="Ativo"
+            {% if situacao_selecionada == "Ativo" %}selected{% endif %}>
+            Ativo
+        </option>
+
+        <option value="Inativo"
+            {% if situacao_selecionada == "Inativo" %}selected{% endif %}>
+            Inativo
+        </option>
+    </select>
+
+    <button type="submit" class="primary-button">Filtrar</button>
+
+    <a href="{{ url_for('criterios.listar') }}" class="secondary-button">
+        Limpar
+    </a>
+
+</form>
+
+<!-- TABELA DE CRITÉRIOS -->
 <div class="table-card">
     <table>
         <thead>
@@ -112,7 +147,7 @@
             {% else %}
             <tr>
                 <td colspan="6">
-                    Nenhum critério cadastrado.
+                    Nenhum critério encontrado.
                 </td>
             </tr>
             {% endfor %}
@@ -120,7 +155,7 @@
     </table>
 
     <div class="table-footer">
-        <span>{{ criterios|length }} critério(s) cadastrado(s)</span>
+        <span>{{ criterios|length }} critério(s) encontrado(s)</span>
     </div>
 </div>
 
