@@ -1,25 +1,41 @@
-
 {% extends "base.html" %}
 
 {% block content %}
 
 <div class="page-heading">
     <div>
-        <h2>Novo critério</h2>
-        <p>Cadastre um critério para utilização nas fiscalizações.</p>
+        <h2>{{ "Editar critério" if criterio else "Novo critério" }}</h2>
+        <p>
+            {{ "Atualize as informações do critério." if criterio else "Cadastre um critério para utilização nas fiscalizações." }}
+        </p>
     </div>
 </div>
 
 <div class="table-card">
-    <form method="POST">
+    <form
+        action="{{ url_for('criterios.atualizar', id=criterio.id) if criterio else url_for('criterios.salvar') }}"
+        method="POST"
+    >
 
         <div class="form-group">
             <label for="categoria">Categoria de serviço *</label>
             <select id="categoria" name="categoria" required>
                 <option value="">Selecione uma categoria</option>
-                <option value="Meio ambiente">Meio ambiente</option>
-                <option value="Saúde">Saúde</option>
-                <option value="Infraestrutura">Infraestrutura</option>
+
+                <option value="Meio ambiente"
+                    {% if criterio and criterio.categoria == "Meio ambiente" %}selected{% endif %}>
+                    Meio ambiente
+                </option>
+
+                <option value="Saúde"
+                    {% if criterio and criterio.categoria == "Saúde" %}selected{% endif %}>
+                    Saúde
+                </option>
+
+                <option value="Infraestrutura"
+                    {% if criterio and criterio.categoria == "Infraestrutura" %}selected{% endif %}>
+                    Infraestrutura
+                </option>
             </select>
         </div>
 
@@ -30,7 +46,7 @@
                 name="descricao"
                 placeholder="Descreva o critério de fiscalização..."
                 required
-            ></textarea>
+            >{{ criterio.descricao if criterio else "" }}</textarea>
         </div>
 
         <div class="form-group">
@@ -40,6 +56,7 @@
                 id="base_normativa"
                 name="base_normativa"
                 placeholder="Ex.: Lei nº 12.305/2010"
+                value="{{ criterio.base_normativa if criterio else '' }}"
             >
         </div>
 
@@ -47,19 +64,28 @@
             <label for="peso">Peso *</label>
             <select id="peso" name="peso" required>
                 <option value="">Selecione o peso</option>
-                <option value="1">1 - Muito baixo</option>
-                <option value="2">2 - Baixo</option>
-                <option value="3">3 - Médio</option>
-                <option value="4">4 - Alto</option>
-                <option value="5">5 - Muito alto</option>
+
+                {% for peso in range(1, 6) %}
+                <option value="{{ peso }}"
+                    {% if criterio and criterio.peso|string == peso|string %}selected{% endif %}>
+                    {{ peso }}
+                </option>
+                {% endfor %}
             </select>
         </div>
 
         <div class="form-group">
             <label for="situacao">Situação *</label>
             <select id="situacao" name="situacao" required>
-                <option value="Ativo">Ativo</option>
-                <option value="Inativo">Inativo</option>
+                <option value="Ativo"
+                    {% if not criterio or criterio.situacao == "Ativo" %}selected{% endif %}>
+                    Ativo
+                </option>
+
+                <option value="Inativo"
+                    {% if criterio and criterio.situacao == "Inativo" %}selected{% endif %}>
+                    Inativo
+                </option>
             </select>
         </div>
 
@@ -69,7 +95,7 @@
             </a>
 
             <button type="submit" class="primary-button">
-                Salvar critério
+                {{ "Salvar alterações" if criterio else "Salvar critério" }}
             </button>
         </div>
 

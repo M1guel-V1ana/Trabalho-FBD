@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block content %}
@@ -45,51 +44,83 @@
                 <th>BASE NORMATIVA</th>
                 <th>PESO</th>
                 <th>SITUAÇÃO</th>
-                <th></th>
+                <th>AÇÕES</th>
             </tr>
         </thead>
 
         <tbody>
+            {% for criterio in criterios %}
             <tr>
-                <td>Meio ambiente</td>
+                <td>{{ criterio.categoria }}</td>
+
                 <td>
-                    <strong>Descarte adequado de resíduos</strong>
-                    <small>Verificar o descarte em local apropriado.</small>
+                    <strong>{{ criterio.descricao }}</strong>
                 </td>
-                <td>Lei nº 12.305/2010</td>
-                <td><span class="weight">5</span></td>
-                <td><span class="status active">Ativo</span></td>
-                <td>•••</td>
+
+                <td>
+                    {{ criterio.base_normativa or "Não informada" }}
+                </td>
+
+                <td>
+                    <span class="weight">{{ criterio.peso }}</span>
+                </td>
+
+                <td>
+                    {% if criterio.situacao == "Ativo" %}
+                        <span class="status active">Ativo</span>
+                    {% else %}
+                        <span class="status inactive">Inativo</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <div class="action-buttons">
+
+                        <a
+                            href="{{ url_for('criterios.editar', id=criterio.id) }}"
+                            class="secondary-button"
+                        >
+                            Editar
+                        </a>
+
+                        {% if criterio.situacao == "Ativo" %}
+                        <form
+                            action="{{ url_for('criterios.inativar', id=criterio.id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Deseja realmente inativar este critério?');"
+                        >
+                            <button type="submit" class="secondary-button">
+                                Inativar
+                            </button>
+                        </form>
+                        {% endif %}
+
+                        <form
+                            action="{{ url_for('criterios.excluir', id=criterio.id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Deseja realmente excluir este critério?');"
+                        >
+                            <button type="submit" class="secondary-button">
+                                Excluir
+                            </button>
+                        </form>
+
+                    </div>
+                </td>
             </tr>
 
+            {% else %}
             <tr>
-                <td>Saúde</td>
-                <td>
-                    <strong>Condições de higiene</strong>
-                    <small>Verificar as condições sanitárias do estabelecimento.</small>
+                <td colspan="6">
+                    Nenhum critério cadastrado.
                 </td>
-                <td>RDC nº 216/2004</td>
-                <td><span class="weight">4</span></td>
-                <td><span class="status active">Ativo</span></td>
-                <td>•••</td>
             </tr>
-
-            <tr>
-                <td>Infraestrutura</td>
-                <td>
-                    <strong>Acessibilidade do espaço</strong>
-                    <small>Verificar as condições de acessibilidade.</small>
-                </td>
-                <td>Lei nº 13.146/2015</td>
-                <td><span class="weight">3</span></td>
-                <td><span class="status inactive">Inativo</span></td>
-                <td>•••</td>
-            </tr>
+            {% endfor %}
         </tbody>
     </table>
 
     <div class="table-footer">
-        <span>Mostrando 1–3 de 3 critérios</span>
+        <span>{{ criterios|length }} critério(s) cadastrado(s)</span>
     </div>
 </div>
 

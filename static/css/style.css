@@ -1,5 +1,318 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6ff;
+    color: #102b50;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 243px;
+    height: 100vh;
+    background: #102f5d;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px 11px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 9px 25px;
+    border-bottom: 1px solid #29466e;
+    margin-bottom: 28px;
+}
+
+.brand-icon {
+    background: #307cf5;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.brand h2 {
+    font-size: 15px;
+}
+
+.brand span {
+    font-size: 10px;
+    color: #9bb5d9;
+    letter-spacing: 2px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar nav small {
+    color: #829fc4;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 5px 13px 7px;
+}
+
+.sidebar nav small:not(:first-child) {
+    margin-top: 28px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #b7c9e2;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #307cf5;
+    color: white;
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 20px;
+    left: 15px;
+    right: 15px;
+    background: #1b4175;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.sidebar-footer span {
+    display: block;
+    color: #9bb5d9;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.main {
+    margin-left: 243px;
+}
+
+.topbar {
+    height: 87px;
+    background: white;
+    border-bottom: 1px solid #e3eaf5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.topbar small {
+    color: #8298b7;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.topbar h1 {
+    font-size: 21px;
+    margin-top: 5px;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.user small {
+    display: block;
+    margin-top: 4px;
+}
+
+.avatar {
+    background: #3984fa;
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+/* ÁREA DA PÁGINA */
+
+.content {
+    padding: 30px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-heading h2 {
+    font-size: 22px;
+}
+
+.page-heading p {
+    color: #879bb8;
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+.primary-button {
+    background: #307cf5;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #307cf530;
+}
+
+/* AVISO */
+
+.notice {
+    background: #eaf3ff;
+    border: 1px solid #c5dcff;
+    border-radius: 11px;
+    padding: 15px;
+    margin-bottom: 15px;
+    color: #2463bd;
+    font-size: 11px;
+}
+
+.notice p {
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+/* PESQUISA E FILTROS */
+
+.toolbar {
+    background: white;
+    border: 1px solid #e4eaf4;
+    border-radius: 15px;
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.toolbar input {
+    flex: 1;
+}
+
+.toolbar input,
+.toolbar select {
+    border: 1px solid #dce5f2;
+    border-radius: 9px;
+    padding: 11px;
+    color: #536b8b;
+    background: white;
+    outline: none;
+    font-size: 11px;
+}
+
+/* TABELA */
+
+.table-card {
+    background: white;
+    border: 1px solid #e3eaf5;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #f7f9fc;
+}
+
+th {
+    color: #8298b7;
+    font-size: 9px;
+    letter-spacing: 0.7px;
+    padding: 17px 15px;
+}
+
+td {
+    padding: 19px 15px;
+    border-top: 1px solid #e8edf5;
+    font-size: 11px;
+    color: #637b9c;
+}
+
+td strong {
+    display: block;
+    color: #102b50;
+    font-size: 11px;
+}
+
+td small {
+    display: block;
+    color: #94a7c2;
+    font-size: 9px;
+    margin-top: 6px;
+}
+
+.weight {
+    background: #edf3ff;
+    color: #307cf5;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-weight: bold;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.status.active {
+    background: #e5f7ef;
+    color: #15945e;
+}
+
+.status.inactive {
+    background: #edf0f4;
+    color: #718096;
+}
+
+.table-footer {
+    padding: 17px;
+    border-top: 1px solid #e8edf5;
+    color: #94a7c2;
+    font-size: 10px;
+}
 
 /* FORMULÁRIO DE CRITÉRIOS */
+
+/* O formulário atual utiliza .table-card no HTML */
+.table-card form {
+    padding: 28px;
+}
 
 .form-card {
     background: white;
@@ -76,4 +389,75 @@
     text-decoration: none;
     font-family: Arial, sans-serif;
     font-size: 12px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+    }
+
+    .content {
+        padding: 20px;
+        overflow-x: auto;
+    }
+
+    .table-card {
+        min-width: 750px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 70px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 3px 0 25px;
+    }
+
+    .brand h2,
+    .brand span,
+    .sidebar nav small,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .sidebar nav a {
+        text-align: center;
+        padding: 12px 5px;
+    }
+
+    .main {
+        margin-left: 70px;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .table-card form {
+        padding: 18px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
 }
