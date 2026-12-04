@@ -1,6 +1,13 @@
+
 {% extends "base.html" %}
 
 {% block content %}
+
+{% set categoria_atual = dados.id_categoria if dados is defined and dados else (criterio.id_categoria if criterio else '') %}
+{% set descricao_atual = dados.descricao if dados is defined and dados else (criterio.descricao if criterio else '') %}
+{% set base_atual = dados.base_normativa if dados is defined and dados else (criterio.base_normativa if criterio else '') %}
+{% set peso_atual = dados.peso if dados is defined and dados else (criterio.peso if criterio else '') %}
+{% set situacao_atual = dados.situacao if dados is defined and dados else (criterio.situacao if criterio else 'Ativo') %}
 
 <div class="page-heading">
     <div>
@@ -30,20 +37,14 @@
             <select id="categoria" name="categoria" required>
                 <option value="">Selecione uma categoria</option>
 
-                <option value="Meio ambiente"
-                    {% if criterio and criterio.categoria == "Meio ambiente" %}selected{% endif %}>
-                    Meio ambiente
+                {% for categoria in categorias %}
+                <option
+                    value="{{ categoria.id_categoria }}"
+                    {% if categoria_atual|string == categoria.id_categoria|string %}selected{% endif %}
+                >
+                    {{ categoria.nome }}
                 </option>
-
-                <option value="Saúde"
-                    {% if criterio and criterio.categoria == "Saúde" %}selected{% endif %}>
-                    Saúde
-                </option>
-
-                <option value="Infraestrutura"
-                    {% if criterio and criterio.categoria == "Infraestrutura" %}selected{% endif %}>
-                    Infraestrutura
-                </option>
+                {% endfor %}
             </select>
         </div>
 
@@ -54,17 +55,18 @@
                 name="descricao"
                 placeholder="Descreva o critério de fiscalização..."
                 required
-            >{{ criterio.descricao if criterio else "" }}</textarea>
+            >{{ descricao_atual }}</textarea>
         </div>
 
         <div class="form-group">
-            <label for="base_normativa">Base normativa</label>
+            <label for="base_normativa">Base normativa *</label>
             <input
                 type="text"
                 id="base_normativa"
                 name="base_normativa"
                 placeholder="Ex.: Lei nº 12.305/2010"
-                value="{{ criterio.base_normativa if criterio else '' }}"
+                value="{{ base_atual }}"
+                required
             >
         </div>
 
@@ -74,8 +76,10 @@
                 <option value="">Selecione o peso</option>
 
                 {% for peso in range(1, 6) %}
-                <option value="{{ peso }}"
-                    {% if criterio and criterio.peso|string == peso|string %}selected{% endif %}>
+                <option
+                    value="{{ peso }}"
+                    {% if peso_atual|string == peso|string %}selected{% endif %}
+                >
                     {{ peso }}
                 </option>
                 {% endfor %}
@@ -85,13 +89,11 @@
         <div class="form-group">
             <label for="situacao">Situação *</label>
             <select id="situacao" name="situacao" required>
-                <option value="Ativo"
-                    {% if not criterio or criterio.situacao == "Ativo" %}selected{% endif %}>
+                <option value="Ativo" {% if situacao_atual == "Ativo" %}selected{% endif %}>
                     Ativo
                 </option>
 
-                <option value="Inativo"
-                    {% if criterio and criterio.situacao == "Inativo" %}selected{% endif %}>
+                <option value="Inativo" {% if situacao_atual == "Inativo" %}selected{% endif %}>
                     Inativo
                 </option>
             </select>

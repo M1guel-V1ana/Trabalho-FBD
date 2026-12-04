@@ -1,141 +1,129 @@
+
 from flask import Blueprint, render_template, request, redirect, url_for
+from services import criterio_service
 
 criterios_bp = Blueprint("criterios", __name__, url_prefix="/criterios")
-
-# Armazenamento temporário
-criterios = []
 
 
 # LISTAR E FILTRAR
 @criterios_bp.route("/")
 def listar():
-    busca = request.args.get("busca", "").strip().lower()
-    categoria = request.args.get("categoria", "")
-    situacao = request.args.get("situacao", "")
+    busca = request.args.get("busca", "").strip()
+    categoria = request.args.get("categoria", "").strip()
+    situacao = request.args.get("situacao", "").strip()
 
-    criterios_filtrados = criterios
+    try:
+        categoria_id = int(categoria) if categoria else None
+    except ValueError:
+        categoria_id = None
 
-    if busca:
-        criterios_filtrados = [
-            c for c in criterios_filtrados
-            if busca in c["descricao"].lower()
-            or busca in (c["categoria"] or "").lower()
-            or busca in (c["base_normativa"] or "").lower()
-        ]
+    criterios = criterio_service.listar_criterios(
+        busca=busca,
+        categoria=categoria_id,
+        situacao=situacao or None
+    )
 
-    if categoria:
-        criterios_filtrados = [
-            c for c in criterios_filtrados
-            if c["categoria"] == categoria
-        ]
-
-    if situacao:
-        criterios_filtrados = [
-            c for c in criterios_filtrados
-            if c["situacao"] == situacao
-        ]
+    categorias = criterio_service.listar_categorias()
 
     return render_template(
         "criterios/index.html",
-        criterios=criterios_filtrados,
+        criterios=criterios,
+        categorias=categorias,
         busca=busca,
         categoria_selecionada=categoria,
         situacao_selecionada=situacao
     )
 
 
-# CADASTRAR
+# ABRIR FORMULÁRIO DE CADASTRO
 @criterios_bp.route("/novo")
 def novo():
-    return render_template("criterios/formulario.html")
+    categorias = criterio_service.listar_categorias()
+
+    return render_template(
+        "criterios/formulario.html",
+        categorias=categorias
+    )
 
 
 # CADASTRAR
 @criterios_bp.route("/salvar", methods=["POST"])
 def salvar():
-    categoria = request.form.get("categoria")
-    descricao = request.form.get("descricao", "").strip()
-
-    # Verificar duplicidade dentro da mesma categoria
-    duplicado = any(
-        c["categoria"] == categoria
-        and c["descricao"].strip().lower() == descricao.lower()
-        for c in criterios
-    )
-
-    if duplicado:
-        return render_template(
-            "criterios/formulario.html",
-            erro="Já existe um critério com essa descrição nesta categoria."
-        )
-
-    novo_criterio = {
-        "id": max([c["id"] for c in criterios], default=0) + 1,
-        "categoria": categoria,
-        "descricao": descricao,
-        "base_normativa": request.form.get("base_normativa"),
-        "peso": request.form.get("peso"),
-        "situacao": request.form.get("situacao"),
-        "utilizado": False
+    dados = {
+        "descricao": request.form.get("descricao", "").strip(),
+        "base_normativa": request.form.get("base_normativa", "").strip(),
+        "peso": request.form.get("peso", "").strip(),
+        "situacao": request.form.get("situacao", "").strip(),
+        "id_categoria": request.form.get("categoria", "").strip()
     }
 
-    criterios.append(novo_criterio)
+    sucesso, erro = criterio_service.cadastrar_criterio(dados)
+
+    if not sucesso:
+        categorias = criterio_service.listar_categorias()
+
+        return render_template(
+            "criterios/formulario.html",
+            categorias=categorias,
+            erro=erro,
+            dados=dados
+        )
 
     return redirect(url_for("criterios.listar"))
 
 
-# EDITAR
+# ABRIR FORMULÁRIO DE EDIÇÃO
 @criterios_bp.route("/editar/<int:id>")
 def editar(id):
-    criterio = next((c for c in criterios if c["id"] == id), None)
+    criterio = criterio_service.buscar_criterio(id)
 
     if criterio is None:
         return redirect(url_for("criterios.listar"))
 
-    return render_template("criterios/formulario.html", criterio=criterio)
+    categorias = criterio_service.listar_categorias()
+
+    return render_template(
+        "criterios/formulario.html",
+        criterio=criterio,
+        categorias=categorias
+    )
+
 
 # ATUALIZAR
 @criterios_bp.route("/atualizar/<int:id>", methods=["POST"])
 def atualizar(id):
-    criterio = next((c for c in criterios if c["id"] == id), None)
+    dados = {
+        "descricao": request.form.get("descricao", "").strip(),
+        "base_normativa": request.form.get("base_normativa", "").strip(),
+        "peso": request.form.get("peso", "").strip(),
+        "situacao": request.form.get("situacao", "").strip(),
+        "id_categoria": request.form.get("categoria", "").strip()
+    }
 
-    if criterio is None:
-        return redirect(url_for("criterios.listar"))
+    sucesso, erro = criterio_service.atualizar_criterio(id, dados)
 
-    categoria = request.form.get("categoria")
-    descricao = request.form.get("descricao", "").strip()
+    if not sucesso:
+        criterio = criterio_service.buscar_criterio(id)
+        categorias = criterio_service.listar_categorias()
 
-    # Verificar duplicidade, ignorando o próprio critério
-    duplicado = any(
-        c["id"] != id
-        and c["categoria"] == categoria
-        and c["descricao"].strip().lower() == descricao.lower()
-        for c in criterios
-    )
+        if criterio is None:
+            return redirect(url_for("criterios.listar"))
 
-    if duplicado:
         return render_template(
             "criterios/formulario.html",
-            criterio=criterio,
-            erro="Já existe um critério com essa descrição nesta categoria."
+            criterio={**criterio, **dados},
+            categorias=categorias,
+            erro=erro,
+            dados=dados
         )
 
-    criterio["categoria"] = categoria
-    criterio["descricao"] = descricao
-    criterio["base_normativa"] = request.form.get("base_normativa")
-    criterio["peso"] = request.form.get("peso")
-    criterio["situacao"] = request.form.get("situacao")
-
     return redirect(url_for("criterios.listar"))
+
+
 # INATIVAR
 @criterios_bp.route("/inativar/<int:id>", methods=["POST"])
 def inativar(id):
-    criterio = next((c for c in criterios if c["id"] == id), None)
-
-    if criterio is None:
-        return redirect(url_for("criterios.listar"))
-
-    criterio["situacao"] = "Inativo"
+    criterio_service.inativar_criterio(id)
 
     return redirect(url_for("criterios.listar"))
 
@@ -143,14 +131,6 @@ def inativar(id):
 # EXCLUIR
 @criterios_bp.route("/excluir/<int:id>", methods=["POST"])
 def excluir(id):
-    criterio = next((c for c in criterios if c["id"] == id), None)
-
-    if criterio is None:
-        return redirect(url_for("criterios.listar"))
-
-    if criterio["utilizado"]:
-        criterio["situacao"] = "Inativo"
-    else:
-        criterios.remove(criterio)
+    criterio_service.excluir_criterio(id)
 
     return redirect(url_for("criterios.listar"))
