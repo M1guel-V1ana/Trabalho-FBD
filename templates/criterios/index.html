@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block content %}
@@ -31,20 +32,14 @@
     <select name="categoria">
         <option value="">Todas as categorias</option>
 
-        <option value="Meio ambiente"
-            {% if categoria_selecionada == "Meio ambiente" %}selected{% endif %}>
-            Meio ambiente
+        {% for categoria in categorias %}
+        <option
+            value="{{ categoria.id_categoria }}"
+            {% if categoria_selecionada|string == categoria.id_categoria|string %}selected{% endif %}
+        >
+            {{ categoria.nome }}
         </option>
-
-        <option value="Saúde"
-            {% if categoria_selecionada == "Saúde" %}selected{% endif %}>
-            Saúde
-        </option>
-
-        <option value="Infraestrutura"
-            {% if categoria_selecionada == "Infraestrutura" %}selected{% endif %}>
-            Infraestrutura
-        </option>
+        {% endfor %}
     </select>
 
     <select name="situacao">
@@ -133,7 +128,7 @@
                         <form
                             action="{{ url_for('criterios.excluir', id=criterio.id) }}"
                             method="POST"
-                            onsubmit="return confirm('Deseja realmente excluir este critério?');"
+                            onsubmit="return confirm('Deseja realmente excluir este critério? Se já tiver sido utilizado, ele será inativado.');"
                         >
                             <button type="submit" class="secondary-button">
                                 Excluir
