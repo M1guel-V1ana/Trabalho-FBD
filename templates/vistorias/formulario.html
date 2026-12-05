@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}Agendar Vistoria | FiscalizaCidadão{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <a href="{{ url_for('vistorias.listar') }}"
+           class="text-decoration-none">
+            ← Voltar para vistorias
+        </a>
+
+        <h2 class="fw-bold mt-3 mb-1">Agendar vistoria</h2>
+
+        <p class="text-muted">
+            Preencha os dados para registrar uma nova vistoria.
+        </p>
+    </div>
+
+    {% if erros %}
+        <div class="alert alert-danger">
+            <strong>Não foi possível agendar a vistoria:</strong>
+            <ul class="mb-0 mt-2">
+                {% for erro in erros %}
+                    <li>{{ erro }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form method="POST"
+                  action="{{ url_for('vistorias.nova') }}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label for="id_unidade" class="form-label">
+                            Unidade de prestação de serviço *
+                        </label>
+
+                        <select class="form-select"
+                                id="id_unidade"
+                                name="id_unidade"
+                                required>
+
+                            <option value="">Selecione uma unidade</option>
+
+                            {% for unidade in unidades %}
+                                <option value="{{ unidade.id_unidade }}"
+                                    {% if dados.get('id_unidade', '')|string == unidade.id_unidade|string %}
+                                        selected
+                                    {% endif %}>
+                                    {{ unidade.nome }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="id_fiscal" class="form-label">
+                            Fiscal responsável *
+                        </label>
+
+                        <select class="form-select"
+                                id="id_fiscal"
+                                name="id_fiscal"
+                                required>
+
+                            <option value="">Selecione um fiscal</option>
+
+                            {% for fiscal in fiscais %}
+                                <option value="{{ fiscal.id_usuario }}"
+                                    {% if dados.get('id_fiscal', '')|string == fiscal.id_usuario|string %}
+                                        selected
+                                    {% endif %}>
+                                    {{ fiscal.nome_completo }} - {{ fiscal.matricula }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="id_denuncia" class="form-label">
+                            Denúncia vinculada
+                        </label>
+
+                        <select class="form-select"
+                                id="id_denuncia"
+                                name="id_denuncia">
+
+                            <option value="">Nenhuma denúncia</option>
+
+                            {% for denuncia in denuncias %}
+                                <option value="{{ denuncia.id_denuncia }}"
+                                    {% if dados.get('id_denuncia', '')|string == denuncia.id_denuncia|string %}
+                                        selected
+                                    {% endif %}>
+                                    {{ denuncia.protocolo }} - {{ denuncia.titulo }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                        <small class="text-muted">
+                            Obrigatória para vistorias do tipo Por Denúncia.
+                        </small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="data_e_hora_agendada"
+                               class="form-label">
+                            Data e hora agendadas *
+                        </label>
+
+                        <input type="datetime-local"
+                               class="form-control"
+                               id="data_e_hora_agendada"
+                               name="data_e_hora_agendada"
+                               value="{{ dados.get('data_e_hora_agendada', '') }}"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="tipo" class="form-label">
+                            Tipo de vistoria *
+                        </label>
+
+                        <select class="form-select"
+                                id="tipo"
+                                name="tipo"
+                                required>
+
+                            <option value="">Selecione o tipo</option>
+
+                            <option value="Rotina"
+                                {% if dados.get('tipo') == 'Rotina' %}selected{% endif %}>
+                                Rotina
+                            </option>
+
+                            <option value="Por Denúncia"
+                                {% if dados.get('tipo') == 'Por Denúncia' %}selected{% endif %}>
+                                Por Denúncia
+                            </option>
+
+                            <option value="Retorno"
+                                {% if dados.get('tipo') == 'Retorno' %}selected{% endif %}>
+                                Retorno
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="status" class="form-label">
+                            Status *
+                        </label>
+
+                        <select class="form-select"
+                                id="status"
+                                name="status"
+                                required>
+
+                            <option value="Agendada"
+                                {% if dados.get('status', 'Agendada') == 'Agendada' %}selected{% endif %}>
+                                Agendada
+                            </option>
+
+                            <option value="Realizada"
+                                {% if dados.get('status') == 'Realizada' %}selected{% endif %}>
+                                Realizada
+                            </option>
+
+                            <option value="Cancelada"
+                                {% if dados.get('status') == 'Cancelada' %}selected{% endif %}>
+                                Cancelada
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a href="{{ url_for('vistorias.listar') }}"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Agendar vistoria
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

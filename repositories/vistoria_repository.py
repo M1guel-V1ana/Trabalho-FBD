@@ -142,7 +142,13 @@ def listar_vistorias():
             ups.nome AS unidade,
             us.nome_completo AS fiscal,
             f.matricula,
-            d.protocolo
+            (
+                SELECT STRING_AGG(DISTINCT d.protocolo, ', ')
+                FROM vistoria_denuncia vd
+                INNER JOIN denuncia d
+                    ON d.id_denuncia = vd.id_denuncia
+                WHERE vd.id_vistoria = v.id_vistoria
+            ) AS protocolos
         FROM vistoria v
         INNER JOIN unidade_de_prestacao_de_servico ups
             ON ups.id_unidade = v.id_unidade
@@ -150,10 +156,6 @@ def listar_vistorias():
             ON f.id_usuario = v.id_fiscal
         INNER JOIN usuario us
             ON us.id_usuario = f.id_usuario
-        LEFT JOIN vistoria_denuncia vd
-            ON vd.id_vistoria = v.id_vistoria
-        LEFT JOIN denuncia d
-            ON d.id_denuncia = vd.id_denuncia
         ORDER BY v.data_e_hora_agendada DESC
     """
 

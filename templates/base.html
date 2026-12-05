@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FiscalizaCidadão</title>
+    <title>{% block title %}FiscalizaCidadão{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -22,7 +22,10 @@
             <small>OPERAÇÃO</small>
             <a href="#">▦ Dashboard</a>
             <a href="#">♧ Denúncias</a>
-            <a href="#">▣ Vistorias</a>
+            <a href="{{ url_for('vistorias.listar') }}"
+               class="{% if request.endpoint and request.endpoint.startswith('vistorias.') %}active{% endif %}">
+                ▣ Vistorias
+            </a>
             <a href="#">ⓘ Não Conformidades</a>
             <a href="#">♧ Notificações</a>
             <a href="#">☷ Planos de Ação</a>
@@ -34,7 +37,10 @@
             <a href="#">☷ Categorias</a>
             <a href="#">▤ Unidades</a>
             <a href="#">♧ Fiscais</a>
-            <a href="{{ url_for('criterios.listar') }}" class="active">♧ Critérios</a>
+            <a href="{{ url_for('criterios.listar') }}"
+               class="{% if request.endpoint and request.endpoint.startswith('criterios.') %}active{% endif %}">
+                ♧ Critérios
+            </a>
             <a href="#">◷ Prazos</a>
         </nav>
 
@@ -47,8 +53,8 @@
     <main class="main">
         <header class="topbar">
             <div>
-                <small>FISCALIZAÇÃO / CADASTROS</small>
-                <h1>Critérios</h1>
+                <small>{% block breadcrumb %}FISCALIZAÇÃO / PAINEL{% endblock %}</small>
+                <h1>{% block header_title %}Painel{% endblock %}</h1>
             </div>
 
             <div class="user">

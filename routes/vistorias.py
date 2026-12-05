@@ -10,7 +10,12 @@ vistorias_bp = Blueprint(
 
 @vistorias_bp.route("/")
 def listar():
-    return render_template("vistorias/index.html")
+    vistorias = vistoria_service.listar_vistorias()
+
+    return render_template(
+        "vistorias/index.html",
+        vistorias=vistorias
+    )
 
 
 @vistorias_bp.route("/nova", methods=["GET", "POST"])

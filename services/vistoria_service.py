@@ -103,3 +103,7 @@ def cadastrar_vistoria(dados):
 
     except Exception as erro:
         return False, [str(erro)]
+
+
+def listar_vistorias():
+    return vistoria_repository.listar_vistorias()

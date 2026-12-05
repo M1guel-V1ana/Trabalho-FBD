@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Vistorias | FiscalizaCidadão{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Vistorias</h2>
+            <p class="text-muted mb-0">
+                Gerenciamento das vistorias das unidades de prestação de serviço.
+            </p>
+        </div>
+
+        <a href="{{ url_for('vistorias.nova') }}"
+           class="btn btn-primary">
+            + Agendar vistoria
+        </a>
+    </div>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, mensagem in mensagens %}
+                <div class="alert alert-{{ categoria }} alert-dismissible fade show">
+                    {{ mensagem }}
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Vistorias cadastradas</h5>
+
+                <span class="badge bg-primary">
+                    {{ vistorias|length }} registro(s)
+                </span>
+            </div>
+
+            {% if vistorias %}
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Data e hora</th>
+                                <th>Unidade</th>
+                                <th>Fiscal responsável</th>
+                                <th>Tipo</th>
+                                <th>Denúncia</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for vistoria in vistorias %}
+                                <tr>
+                                    <td>#{{ vistoria.id_vistoria }}</td>
+
+                                    <td>
+                                        {{ vistoria.data_e_hora_agendada.strftime('%d/%m/%Y às %H:%M') }}
+                                    </td>
+
+                                    <td>
+                                        {{ vistoria.unidade }}
+                                    </td>
+
+                                    <td>
+                                        <div>{{ vistoria.fiscal }}</div>
+                                        <small class="text-muted">
+                                            Matrícula: {{ vistoria.matricula }}
+                                        </small>
+                                    </td>
+
+                                    <td>{{ vistoria.tipo }}</td>
+
+                                    <td>
+                                        {% if vistoria.protocolos %}
+                                            {{ vistoria.protocolos }}
+                                        {% else %}
+                                            <span class="text-muted">
+                                                Não vinculada
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if vistoria.status == 'Agendada' %}
+                                            <span class="badge bg-primary">
+                                                Agendada
+                                            </span>
+                                        {% elif vistoria.status == 'Realizada' %}
+                                            <span class="badge bg-success">
+                                                Realizada
+                                            </span>
+                                        {% elif vistoria.status == 'Cancelada' %}
+                                            <span class="badge bg-danger">
+                                                Cancelada
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">
+                                                {{ vistoria.status }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="text-center py-5">
+                    <h5 class="text-muted">
+                        Nenhuma vistoria cadastrada.
+                    </h5>
+
+                    <p class="text-muted">
+                        Clique em "Agendar vistoria" para adicionar o primeiro registro.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
