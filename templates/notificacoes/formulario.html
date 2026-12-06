@@ -1,0 +1,102 @@
+
+{% extends "base.html" %}
+
+{% block title %}Nova Notificação | FiscalizaCidadão{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <a href="{{ url_for('notificacoes.listar') }}" class="btn btn-outline-secondary btn-sm mb-3">
+            ← Voltar para notificações
+        </a>
+        <h2 class="fw-bold mb-1">Nova Notificação</h2>
+        <p class="text-muted">Preencha os dados para emitir uma nova notificação.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form method="POST">
+
+                <div class="row g-3">
+
+                    <div class="col-md-12">
+                        <label class="form-label fw-semibold">Descrição</label>
+                        <textarea name="descricao" class="form-control" rows="3" required placeholder="Descreva a notificação"></textarea>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Data da notificação</label>
+                        <input type="date" name="data" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Prazo (dias)</label>
+                        <input type="number" name="prazo" class="form-control" min="1" required placeholder="Ex.: 10">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Ação corretiva</label>
+                        <select name="id_acao" class="form-select" required>
+                            <option value="">Selecione uma ação</option>
+                            {% for acao in acoes %}
+                            <option value="{{ acao.id_acao }}">
+                                {{ acao.descricao }} - {{ acao.responsavel }} ({{ acao.situacao }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Sanção</label>
+                        <select name="id_sancao" class="form-select" required>
+                            <option value="">Selecione uma sanção</option>
+                            {% for sancao in sancoes %}
+                            <option value="{{ sancao.id_sancao }}">
+                                {{ sancao.tipo }} - R$ {{ "%.2f"|format(sancao.valor_multa) }} ({{ sancao.situacao }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Órgão responsável</label>
+                        <select name="id_orgao" class="form-select">
+                            <option value="">Nenhum órgão selecionado</option>
+                            {% for orgao in orgaos %}
+                            <option value="{{ orgao.id_orgao }}">{{ orgao.sigla }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Não conformidade</label>
+                        <select name="id_conformidade" class="form-select" required>
+                            <option value="">Selecione uma não conformidade</option>
+                            {% for nc in nao_conformidades %}
+                            <option value="{{ nc.id_conformidade }}">
+                                {{ nc.descricao }} - {{ nc.gravidade }} ({{ nc.situacao }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a href="{{ url_for('notificacoes.listar') }}" class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Emitir Notificação
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

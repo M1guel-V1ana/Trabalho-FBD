@@ -1,4 +1,3 @@
-
 from datetime import datetime
 from repositories import vistoria_repository
 
@@ -33,9 +32,6 @@ def validar_agendamento(dados):
     if not tipo:
         erros.append("Selecione o tipo de vistoria.")
 
-    if not status:
-        erros.append("Selecione o status.")
-
     if tipo == "Por Denúncia" and not id_denuncia:
         erros.append(
             "Vistorias do tipo Por Denúncia exigem uma denúncia vinculada."
@@ -54,8 +50,10 @@ def validar_agendamento(dados):
     if tipo not in ["Rotina", "Por Denúncia", "Retorno"]:
         erros.append("Tipo de vistoria inválido.")
 
-    if status not in ["Agendada", "Realizada", "Cancelada"]:
-        erros.append("Status de vistoria inválido.")
+    if status != "Agendada":
+        erros.append(
+            "Uma vistoria deve ser cadastrada ou reagendada com status Agendada."
+        )
 
     return erros
 
@@ -101,7 +99,7 @@ def cadastrar_vistoria(dados):
             {
                 "data_e_hora_agendada": data_agendada,
                 "tipo": dados["tipo"],
-                "status": dados["status"],
+                "status": "Agendada",
                 "id_fiscal": id_fiscal,
                 "id_unidade": int(dados["id_unidade"])
             },
@@ -163,7 +161,7 @@ def reagendar_vistoria(id_vistoria, dados):
             {
                 "data_e_hora_agendada": data_agendada,
                 "tipo": dados["tipo"],
-                "status": dados["status"],
+                "status": "Agendada",
                 "id_fiscal": id_fiscal,
                 "id_unidade": int(dados["id_unidade"])
             },

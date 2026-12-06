@@ -1,4 +1,3 @@
-
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from services import vistoria_service
 
@@ -120,7 +119,11 @@ def listar_avaliacoes():
 
 @vistorias_bp.route("/avaliar/<int:id_vistoria>", methods=["GET", "POST"])
 def avaliar(id_vistoria):
+    dados_avaliacao = {}
+
     if request.method == "POST":
+        dados_avaliacao = request.form.to_dict()
+
         sucesso, resultado = vistoria_service.registrar_avaliacoes(
             id_vistoria,
             request.form
@@ -145,5 +148,6 @@ def avaliar(id_vistoria):
     return render_template(
         "vistorias/avaliar.html",
         vistoria=vistoria,
-        criterios=criterios
+        criterios=criterios,
+        dados_avaliacao=dados_avaliacao
     )

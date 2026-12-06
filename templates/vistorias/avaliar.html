@@ -16,6 +16,19 @@
         </a>
     </div>
 
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            {% for categoria, mensagem in mensagens %}
+                <div class="alert alert-{{ categoria }} alert-dismissible fade show">
+                    {{ mensagem }}
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-header bg-white py-3">
             <h5 class="fw-bold mb-0">Informações da vistoria</h5>
@@ -89,9 +102,21 @@
                                 required
                             >
                                 <option value="">Selecione o resultado</option>
-                                <option value="Conforme">Conforme</option>
-                                <option value="Não Conforme">Não Conforme</option>
-                                <option value="Não Aplicável">Não Aplicável</option>
+
+                                <option value="Conforme"
+                                    {% if dados_avaliacao.get('resultado_' ~ criterio.id_criterio|string) == 'Conforme' %}selected{% endif %}>
+                                    Conforme
+                                </option>
+
+                                <option value="Não Conforme"
+                                    {% if dados_avaliacao.get('resultado_' ~ criterio.id_criterio|string) == 'Não Conforme' %}selected{% endif %}>
+                                    Não Conforme
+                                </option>
+
+                                <option value="Não Aplicável"
+                                    {% if dados_avaliacao.get('resultado_' ~ criterio.id_criterio|string) == 'Não Aplicável' %}selected{% endif %}>
+                                    Não Aplicável
+                                </option>
                             </select>
                         </div>
 
@@ -105,7 +130,7 @@
                                 class="form-control"
                                 rows="3"
                                 placeholder="Descreva as observações da avaliação..."
-                            ></textarea>
+                            >{{ dados_avaliacao.get('observacao_' ~ criterio.id_criterio|string, '') }}</textarea>
 
                             <small class="text-muted">
                                 Obrigatória quando o resultado for Não Conforme.

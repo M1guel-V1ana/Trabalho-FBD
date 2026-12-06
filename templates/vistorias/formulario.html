@@ -172,38 +172,16 @@
 
                     <div class="col-md-6">
                         <label for="status" class="form-label">
-                            Status *
+                            Status
                         </label>
 
-                        {% if reagendamento %}
-                            <input type="hidden" name="status" value="Agendada">
-                            <input type="text"
-                                   class="form-control"
-                                   value="Agendada"
-                                   disabled>
-                        {% else %}
-                            <select class="form-select"
-                                    id="status"
-                                    name="status"
-                                    required>
+                        <input type="hidden" name="status" value="Agendada">
 
-                                <option value="Agendada"
-                                    {% if dados.get('status', 'Agendada') == 'Agendada' %}selected{% endif %}>
-                                    Agendada
-                                </option>
-
-                                <option value="Realizada"
-                                    {% if dados.get('status') == 'Realizada' %}selected{% endif %}>
-                                    Realizada
-                                </option>
-
-                                <option value="Cancelada"
-                                    {% if dados.get('status') == 'Cancelada' %}selected{% endif %}>
-                                    Cancelada
-                                </option>
-
-                            </select>
-                        {% endif %}
+                        <input type="text"
+                               id="status"
+                               class="form-control"
+                               value="Agendada"
+                               disabled>
                     </div>
 
                 </div>
