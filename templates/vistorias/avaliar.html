@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Avaliar Vistoria | FiscalizaCidadão{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Registrar resultado da vistoria</h2>
+            <p class="text-muted mb-0">Avalie os critérios da unidade vistoriada.</p>
+        </div>
+
+        <a href="{{ url_for('vistorias.listar') }}" class="btn btn-outline-secondary">
+            Voltar
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">Informações da vistoria</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="text-muted">Número da vistoria</label>
+                    <p class="fw-semibold mb-0">#{{ vistoria.id_vistoria }}</p>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="text-muted">Unidade vistoriada</label>
+                    <p class="fw-semibold mb-0">{{ criterios[0].unidade }}</p>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="text-muted">Data agendada</label>
+                    <p class="fw-semibold mb-0">
+                        {{ vistoria.data_e_hora_agendada.strftime('%d/%m/%Y %H:%M') }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form method="POST">
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold mb-0">Avaliação dos critérios</h5>
+            </div>
+
+            <div class="card-body">
+
+                {% for criterio in criterios %}
+                    <div class="border rounded p-3 mb-4">
+
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h6 class="fw-bold mb-1">
+                                    {{ criterio.descricao }}
+                                </h6>
+
+                                <small class="text-muted">
+                                    Peso: {{ criterio.peso }}
+                                </small>
+                            </div>
+
+                            <span class="badge bg-primary">
+                                Critério {{ loop.index }}
+                            </span>
+                        </div>
+
+                        {% if criterio.base_normativa %}
+                            <div class="mb-3">
+                                <label class="text-muted small">Base normativa</label>
+                                <p class="mb-0">{{ criterio.base_normativa }}</p>
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Resultado da avaliação
+                            </label>
+
+                            <select
+                                name="resultado_{{ criterio.id_criterio }}"
+                                class="form-select"
+                                required
+                            >
+                                <option value="">Selecione o resultado</option>
+                                <option value="Conforme">Conforme</option>
+                                <option value="Não Conforme">Não Conforme</option>
+                                <option value="Não Aplicável">Não Aplicável</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label fw-semibold">
+                                Observação
+                            </label>
+
+                            <textarea
+                                name="observacao_{{ criterio.id_criterio }}"
+                                class="form-control"
+                                rows="3"
+                                placeholder="Descreva as observações da avaliação..."
+                            ></textarea>
+
+                            <small class="text-muted">
+                                Obrigatória quando o resultado for Não Conforme.
+                            </small>
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="card-footer bg-white d-flex justify-content-end gap-2 py-3">
+                <a href="{{ url_for('vistorias.listar') }}"
+                   class="btn btn-outline-secondary">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-success">
+                    Concluir vistoria
+                </button>
+            </div>
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}
