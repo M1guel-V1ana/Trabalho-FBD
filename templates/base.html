@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -26,7 +25,10 @@
                class="{% if request.endpoint and request.endpoint.startswith('vistorias.') %}active{% endif %}">
                 ▣ Vistorias
             </a>
-            <a href="#">ⓘ Não Conformidades</a>
+            <a href="{{ url_for('nao_conformidades.listar') }}"
+               class="{% if request.endpoint and request.endpoint.startswith('nao_conformidades.') %}active{% endif %}">
+                ⓘ Não Conformidades
+            </a>
             <a href="#">♧ Notificações</a>
             <a href="#">☷ Planos de Ação</a>
             <a href="#">⚒ Sanções</a>

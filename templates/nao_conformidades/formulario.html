@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Nova Não Conformidade | FiscalizaCidadão{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <a href="{{ url_for('nao_conformidades.listar') }}" class="btn btn-outline-secondary btn-sm mb-3">
+            ← Voltar para não conformidades
+        </a>
+
+        <h2 class="fw-bold mb-1">Nova Não Conformidade</h2>
+        <p class="text-muted mb-0">Registre um problema identificado durante uma vistoria.</p>
+    </div>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensagem in mensagens %}
+            <div class="alert alert-{{ categoria }} alert-dismissible fade show" role="alert">
+                {{ mensagem }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label for="descricao" class="form-label fw-semibold">Descrição</label>
+                    <textarea
+                        name="descricao"
+                        id="descricao"
+                        class="form-control"
+                        rows="3"
+                        placeholder="Descreva o problema identificado"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="gravidade" class="form-label fw-semibold">Gravidade</label>
+                        <select name="gravidade" id="gravidade" class="form-select" required>
+                            <option value="">Selecione a gravidade</option>
+                            <option value="Leve">Leve</option>
+                            <option value="Moderada">Moderada</option>
+                            <option value="Grave">Grave</option>
+                            <option value="Gravíssima">Gravíssima</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="data" class="form-label fw-semibold">Data do registro</label>
+                        <input
+                            type="date"
+                            name="data"
+                            id="data"
+                            class="form-control"
+                            value="{{ '' }}"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="avaliacao" class="form-label fw-semibold">Avaliação não conforme</label>
+                    <select name="avaliacao" id="avaliacao" class="form-select" required>
+                        <option value="">Selecione a avaliação</option>
+
+                        {% for avaliacao in avaliacoes %}
+                            <option value="{{ avaliacao.id_vistoria }}|{{ avaliacao.id_criterio }}">
+                                Vistoria #{{ avaliacao.id_vistoria }} —
+                                {{ avaliacao.unidade }} —
+                                {{ avaliacao.criterio }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a href="{{ url_for('nao_conformidades.listar') }}" class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Cadastrar não conformidade
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

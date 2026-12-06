@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Não Conformidades | FiscalizaCidadão{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Não Conformidades</h2>
+            <p class="text-muted mb-0">Gerencie os problemas identificados durante as vistorias.</p>
+        </div>
+
+        <a href="{{ url_for('nao_conformidades.nova') }}" class="btn btn-primary">
+            Nova não conformidade
+        </a>
+    </div>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensagem in mensagens %}
+            <div class="alert alert-{{ categoria }} alert-dismissible fade show" role="alert">
+                {{ mensagem }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            {% if nao_conformidades %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Descrição</th>
+                                <th>Critério</th>
+                                <th>Vistoria</th>
+                                <th>Gravidade</th>
+                                <th>Data</th>
+                                <th>Situação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in nao_conformidades %}
+                                <tr>
+                                    <td>{{ item.id_conformidade }}</td>
+                                    <td>{{ item.descricao }}</td>
+                                    <td>{{ item.criterio or 'Não informado' }}</td>
+                                    <td>{{ item.id_vistoria or 'Não informada' }}</td>
+                                    <td>
+                                        {% if item.gravidade == 'Leve' %}
+                                            <span class="badge bg-success">Leve</span>
+                                        {% elif item.gravidade == 'Moderada' %}
+                                            <span class="badge bg-warning text-dark">Moderada</span>
+                                        {% elif item.gravidade == 'Grave' %}
+                                            <span class="badge bg-danger">Grave</span>
+                                        {% else %}
+                                            <span class="badge bg-dark">Gravíssima</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ item.data.strftime('%d/%m/%Y') }}</td>
+                                    <td>
+                                        {% if item.situacao == 'Aberta' %}
+                                            <span class="badge bg-danger">Aberta</span>
+                                        {% elif item.situacao == 'Em Correção' %}
+                                            <span class="badge bg-warning text-dark">Em Correção</span>
+                                        {% else %}
+                                            <span class="badge bg-success">Corrigida</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <form method="POST" action="{{ url_for('nao_conformidades.atualizar_situacao', id_conformidade=item.id_conformidade) }}">
+                                            <select name="situacao" class="form-select form-select-sm mb-2" required>
+                                                <option value="Aberta" {% if item.situacao == 'Aberta' %}selected{% endif %}>Aberta</option>
+                                                <option value="Em Correção" {% if item.situacao == 'Em Correção' %}selected{% endif %}>Em Correção</option>
+                                                <option value="Corrigida" {% if item.situacao == 'Corrigida' %}selected{% endif %}>Corrigida</option>
+                                            </select>
+                                            <button type="submit" class="btn btn-outline-primary btn-sm w-100">
+                                                Atualizar
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <h5 class="text-muted">Nenhuma não conformidade encontrada.</h5>
+                    <p class="text-muted mb-0">Cadastre uma nova não conformidade para começar.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
